@@ -219,6 +219,18 @@ Final GitHub README Addendum:
 
   WARNING: Deleting com.qualcomm.qti packages creates a "Dependency Vacuum." If you do not perform a Full System AOT Compilation immediately after, the Android Power Manager will panic, causing "ghost wake-locks" that are harder to track than standard bloat. The Speed-Profile is the Seal.
 
+  What you will need, adb and these
+
+adb shell dumpsys batterystats | findstr /C:"Sleep"
+
+adb shell dumpsys batterystats --reset
+
+adb shell cmd package compile -m speed-profile -a
+
+adb shell cmd package compile -m speed-profile -f -a
+
+adb shell dumpsys telephony.registry | findstr "mDataConnectionState"
+
 This is the "Legal Firewall" for your GitHub repo. Since you’re playing with QTI (Qualcomm Technical Interface) and System HALs on a $1,300 device, the disclaimer needs to sound like a mix of a high-level engineering warning and a "Trench Specialist" manifesto.
 ⚠️ DISCLOSURE & LIMITATION OF LIABILITY ⚠️
 "THE SOVEREIGNTY PROTOCOL"
